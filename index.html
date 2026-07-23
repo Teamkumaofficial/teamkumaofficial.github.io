@@ -23,6 +23,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>TeamKuma | Indie Game Studio</title>
 
     <style>
@@ -293,6 +294,7 @@
 
             <div class="games">
 
+                <!-- Escape: The Asylum -->
                 <div class="game-row">
                     <img
                         src="img/Asylum.png"
@@ -309,6 +311,11 @@
                             <a
                                 href="https://apps.apple.com/kr/app/escape-the-asylum/id6757624412"
                                 target="_blank"
+                                rel="noopener noreferrer"
+                                data-track-link="true"
+                                data-link-category="store"
+                                data-game-name="Escape: The Asylum"
+                                data-destination-name="App Store"
                             >
                                 <img
                                     src="img/badge_appstore.svg"
@@ -320,6 +327,11 @@
                             <a
                                 href="https://play.google.com/store/apps/details?id=com.teamkuma.escapethenightmare"
                                 target="_blank"
+                                rel="noopener noreferrer"
+                                data-track-link="true"
+                                data-link-category="store"
+                                data-game-name="Escape: The Asylum"
+                                data-destination-name="Google Play"
                             >
                                 <img
                                     src="img/badge_googleplay.svg"
@@ -331,6 +343,7 @@
                     </div>
                 </div>
 
+                <!-- Escape: The Cult Mansion -->
                 <div class="game-row">
                     <img
                         src="img/escape.png"
@@ -347,6 +360,11 @@
                             <a
                                 href="https://apps.apple.com/us/app/escape-the-cult-mansion/id6745683014"
                                 target="_blank"
+                                rel="noopener noreferrer"
+                                data-track-link="true"
+                                data-link-category="store"
+                                data-game-name="Escape: The Cult Mansion"
+                                data-destination-name="App Store"
                             >
                                 <img
                                     src="img/badge_appstore.svg"
@@ -358,6 +376,11 @@
                             <a
                                 href="https://play.google.com/store/apps/details?id=com.teamkuma.theescape_cultmansion"
                                 target="_blank"
+                                rel="noopener noreferrer"
+                                data-track-link="true"
+                                data-link-category="store"
+                                data-game-name="Escape: The Cult Mansion"
+                                data-destination-name="Google Play"
                             >
                                 <img
                                     src="img/badge_googleplay.svg"
@@ -369,6 +392,7 @@
                     </div>
                 </div>
 
+                <!-- WAUH -->
                 <div class="game-row">
                     <img
                         src="img/wauh.png"
@@ -385,6 +409,11 @@
                             <a
                                 href="https://apps.apple.com/us/app/wauh-find-escape-room/id6751326457"
                                 target="_blank"
+                                rel="noopener noreferrer"
+                                data-track-link="true"
+                                data-link-category="store"
+                                data-game-name="WAUH : Find & Escape Room"
+                                data-destination-name="App Store"
                             >
                                 <img
                                     src="img/badge_appstore.svg"
@@ -396,6 +425,11 @@
                             <a
                                 href="https://play.google.com/store/apps/details?id=com.teamkuma.whereareyouhideing"
                                 target="_blank"
+                                rel="noopener noreferrer"
+                                data-track-link="true"
+                                data-link-category="store"
+                                data-game-name="WAUH : Find & Escape Room"
+                                data-destination-name="Google Play"
                             >
                                 <img
                                     src="img/badge_googleplay.svg"
@@ -415,11 +449,44 @@
         <a
             href="https://teamkuma.tistory.com/3"
             target="_blank"
+            rel="noopener noreferrer"
             class="contact-link"
+            data-track-link="true"
+            data-link-category="contact"
+            data-game-name="TeamKuma"
+            data-destination-name="Contact Blog"
         >
             Contact / Blog
         </a>
     </footer>
+
+    <!-- TeamKuma 클릭 추적 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var trackedLinks = document.querySelectorAll(
+                '[data-track-link="true"]'
+            );
+
+            trackedLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    window.dataLayer = window.dataLayer || [];
+
+                    window.dataLayer.push({
+                        event: 'teamkuma_link_click',
+                        link_category:
+                            link.getAttribute('data-link-category') || '',
+                        game_name:
+                            link.getAttribute('data-game-name') || '',
+                        destination_name:
+                            link.getAttribute('data-destination-name') || '',
+                        link_url:
+                            link.getAttribute('href') || ''
+                    });
+                });
+            });
+        });
+    </script>
+    <!-- End TeamKuma 클릭 추적 -->
 
 </body>
 </html>
